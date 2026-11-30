@@ -4,268 +4,288 @@ from datetime import datetime, timedelta
 import pytz
 
 # 1. 페이지 설정
-st.set_page_config(page_title="👑✨ 초화려 로열 프린세스 서울 날씨 ✨👑", page_icon="👑", layout="centered")
+st.set_page_config(page_title="👑✨ ULTRA LUXURY ROYAL QUEEN WEATHER ✨👑", page_icon="👑", layout="centered")
 
-# 2. 세상에서 제일 화려한 핑크 글리터 & 공주 테마 CSS
+# 2. 귀여움 제로, 세상에서 가장 화려한 하이퍼 럭셔리 퀸 CSS
 st.markdown("""
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans+KR:wght@700;900&display=swap');
 
-    /* 전체 배경: 움직이는 핑크 오로라 + 반짝이 도트 패턴 */
+    /* 전체 배경: 다크 로열 핑크 & 메탈릭 오로라 폭포 */
     .stApp {
-        background: linear-gradient(-45deg, #ff9a9e, #fecfef, #ff758c, #ff7eb3, #fbc2eb, #ff6ec4);
+        background: linear-gradient(135deg, #2b0018 0%, #4a0026 25%, #880e4f 50%, #ad1457 75%, #ff1493 100%);
         background-size: 400% 400%;
-        animation: gradientBG 8s ease infinite;
-        font-family: 'Jua', 'Noto Sans KR', sans-serif;
+        animation: ultraGradient 6s ease infinite;
+        font-family: 'Noto Sans KR', sans-serif;
         overflow-x: hidden;
     }
 
-    @keyframes gradientBG {
+    @keyframes ultraGradient {
         0% { background-position: 0% 50%; }
         50% { background-position: 100% 50%; }
         100% { background-position: 0% 50%; }
     }
 
-    /* 반짝이는 글리터 오버레이 */
+    /* 다이아몬드 레이저 반짝이 오버레이 */
     .stApp::before {
         content: "";
         position: fixed;
         top: 0; left: 0; width: 100%; height: 100%;
         background-image: 
             radial-gradient(#ffffff 2px, transparent 2px),
-            radial-gradient(#fff0f6 1.5px, transparent 1.5px),
-            radial-gradient(#ffd700 2px, transparent 2px);
-        background-size: 70px 70px, 45px 45px, 110px 110px;
-        background-position: 0 0, 20px 30px, 50px 60px;
-        animation: twinkle 2.5s infinite alternate;
+            radial-gradient(#ff007f 1.5px, transparent 1.5px),
+            radial-gradient(#ffd700 2.5px, transparent 2.5px);
+        background-size: 50px 50px, 30px 30px, 90px 90px;
+        background-position: 0 0, 10px 15px, 30px 45px;
+        animation: laserTwinkle 1.2s infinite alternate;
         pointer-events: none;
         z-index: 0;
-        opacity: 0.75;
+        opacity: 0.9;
     }
 
-    @keyframes twinkle {
-        0% { opacity: 0.35; transform: scale(1); }
-        100% { opacity: 0.95; transform: scale(1.02); }
+    @keyframes laserTwinkle {
+        0% { opacity: 0.4; transform: scale(1); filter: brightness(1); }
+        100% { opacity: 1; transform: scale(1.03); filter: brightness(1.5); }
     }
 
-    /* 둥둥 떠다니는 보석/하트 이모지 애니메이션 */
-    .floating-gems {
+    /* 폭포처럼 쏟아지는 대형 보석/다이아몬드 파티클 */
+    .raining-gems {
         position: fixed;
         top: 0; left: 0; width: 100%; height: 100%;
         pointer-events: none;
         z-index: 1;
         overflow: hidden;
     }
-    .gem {
+    .gem-item {
         position: absolute;
-        font-size: 2rem;
-        animation: floatUp 7s linear infinite;
-        opacity: 0.85;
-        filter: drop-shadow(0 0 8px #ff1493);
+        font-size: 2.5rem;
+        animation: fallDown 5s linear infinite;
+        opacity: 0.9;
+        filter: drop-shadow(0 0 12px #ff007f) drop-shadow(0 0 20px #ffd700);
     }
-    @keyframes floatUp {
-        0% { transform: translateY(105vh) rotate(0deg) scale(0.8); opacity: 0; }
-        20% { opacity: 1; }
-        80% { opacity: 1; }
-        100% { transform: translateY(-10vh) rotate(360deg) scale(1.3); opacity: 0; }
+    @keyframes fallDown {
+        0% { transform: translateY(-10vh) rotate(0deg) scale(0.9); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateY(105vh) rotate(720deg) scale(1.4); opacity: 0; }
     }
 
-    /* 메인 타이틀: 네온 핑크 광채 + 왕관 효과 */
-    .princess-header-box {
-        background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(255,228,242,0.92));
-        border: 4px double #ff1493;
-        border-radius: 35px;
-        padding: 20px 15px;
+    /* 최상단 헤더 박스: 메탈릭 골드 & 네온 핫핑크 프레임 */
+    .queen-header-box {
+        background: linear-gradient(135deg, rgba(20, 0, 10, 0.9), rgba(60, 0, 30, 0.9));
+        border: 4px solid #ffd700;
+        border-radius: 30px;
+        padding: 25px 15px;
         text-align: center;
-        box-shadow: 0 0 25px #ff69b4, inset 0 0 15px #ffb6c1;
-        margin-bottom: 20px;
+        box-shadow: 0 0 40px #ff007f, inset 0 0 25px #ffd700;
+        margin-bottom: 25px;
         position: relative;
         z-index: 2;
     }
-    .princess-title {
-        font-size: 2.5rem;
+    .queen-title {
+        font-family: 'Cinzel', serif;
+        font-size: 2.8rem;
         font-weight: 900;
-        background: linear-gradient(90deg, #ff007f, #ff69b4, #d500f9, #ff007f);
-        background-size: 200% auto;
+        background: linear-gradient(90deg, #ffd700, #ff007f, #ffffff, #ffd700);
+        background-size: 300% auto;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        animation: shineText 3s linear infinite;
-        filter: drop-shadow(0 2px 4px rgba(255, 20, 147, 0.3));
+        animation: goldShine 2.5s linear infinite;
+        filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
         margin: 0;
+        letter-spacing: 2px;
     }
-    @keyframes shineText {
-        to { background-position: 200% center; }
+    @keyframes goldShine {
+        to { background-position: 300% center; }
     }
-    .princess-subtitle {
-        color: #c2185b;
-        font-size: 1.1rem;
-        margin-top: 8px;
-        text-shadow: 0 0 5px #fff;
+    .queen-subtitle {
+        color: #ff80bf;
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-top: 10px;
+        text-shadow: 0 0 8px #ff007f;
+        letter-spacing: 1px;
     }
 
-    /* 셀렉트박스(구 선택) 공주풍 커스텀 */
+    /* 구 선택 셀렉트박스 럭셔리 스타일 */
     div[data-baseweb="select"] > div {
-        background-color: rgba(255, 255, 255, 0.92) !important;
-        border: 3px solid #ff69b4 !important;
+        background: linear-gradient(135deg, #3a0020, #1a0010) !important;
+        border: 3px solid #ffd700 !important;
         border-radius: 20px !important;
-        box-shadow: 0 0 15px rgba(255, 20, 147, 0.4) !important;
-        color: #c2185b !important;
-        font-weight: bold !important;
+        box-shadow: 0 0 25px #ff007f !important;
+        color: #ffd700 !important;
+        font-weight: 900 !important;
+        font-size: 1.1rem !important;
     }
 
-    /* 오늘 날씨 초대형 다이아몬드 카드 */
-    .today-card {
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 224, 240, 0.92));
-        border: 4px solid #ff1493;
-        border-radius: 35px;
-        padding: 35px 20px;
+    /* 오늘 날씨 메인 하이퍼 럭셔리 카드 */
+    .queen-main-card {
+        background: linear-gradient(145deg, rgba(40, 0, 20, 0.95), rgba(80, 0, 40, 0.92));
+        border: 5px solid #ffd700;
+        border-radius: 40px;
+        padding: 40px 20px;
         text-align: center;
         box-shadow: 
-            0 0 30px #ff1493,
-            0 0 60px #ff69b4,
-            inset 0 0 25px #ffc1e3;
+            0 0 50px #ff007f,
+            0 0 100px rgba(255, 215, 0, 0.5),
+            inset 0 0 35px #ff007f;
         margin-top: 15px;
-        margin-bottom: 30px;
+        margin-bottom: 35px;
         position: relative;
         z-index: 2;
-        animation: pulseGlow 2.5s infinite alternate;
+        animation: queenPulse 2s infinite alternate;
     }
-    @keyframes pulseGlow {
-        0% { box-shadow: 0 0 20px #ff69b4, inset 0 0 15px #ffc1e3; }
-        100% { box-shadow: 0 0 40px #ff1493, 0 0 70px #ff80ab, inset 0 0 30px #ffb6c1; }
+    @keyframes queenPulse {
+        0% { box-shadow: 0 0 30px #ff007f, 0 0 60px rgba(255,215,0,0.4), inset 0 0 20px #ff007f; }
+        100% { box-shadow: 0 0 60px #ff007f, 0 0 120px rgba(255,215,0,0.8), inset 0 0 45px #ffd700; }
     }
-    .ribbon-badge {
-        background: linear-gradient(90deg, #ff1493, #ff69b4, #ff1493);
-        color: white;
-        padding: 6px 22px;
-        border-radius: 30px;
-        font-size: 1.15rem;
-        display: inline-block;
-        box-shadow: 0 4px 15px rgba(255, 20, 147, 0.5);
-        border: 2px solid #fff;
-        margin-bottom: 10px;
-    }
-    .today-temp {
-        font-size: 4.5rem;
+    .queen-badge {
+        background: linear-gradient(90deg, #ff007f, #ffd700, #ff007f);
+        background-size: 200% auto;
+        animation: goldShine 3s linear infinite;
+        color: #2b0018;
+        padding: 8px 28px;
+        border-radius: 35px;
+        font-size: 1.25rem;
         font-weight: 900;
-        color: #ff0066;
-        text-shadow: 3px 3px 0px #ffcce0, 0 0 20px #ff69b4;
-        margin: 5px 0;
-    }
-    .today-sky {
-        font-size: 1.7rem;
-        color: #880e4f;
-        background: rgba(255, 255, 255, 0.8);
-        border-radius: 20px;
-        padding: 5px 15px;
         display: inline-block;
-        margin-bottom: 12px;
-        border: 2px dashed #ff69b4;
-    }
-    .today-pop {
-        font-size: 1.35rem;
-        color: #ffffff;
-        background: linear-gradient(45deg, #ff4081, #e040fb);
-        display: inline-block;
-        padding: 8px 24px;
-        border-radius: 25px;
-        box-shadow: 0 4px 12px rgba(224, 64, 251, 0.4);
-        border: 2px solid #fff;
+        box-shadow: 0 0 20px #ffd700;
+        border: 2px solid #ffffff;
         margin-bottom: 15px;
     }
-    .today-sub {
-        font-size: 0.95rem;
-        color: #ad1457;
-        background: #fff0f5;
-        padding: 6px 16px;
-        border-radius: 15px;
+    .queen-temp {
+        font-size: 5rem;
+        font-weight: 900;
+        color: #ffffff;
+        text-shadow: 0 0 20px #ff007f, 0 0 40px #ff007f, 3px 3px 0px #ffd700;
+        margin: 5px 0;
+    }
+    .queen-sky {
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: #ffd700;
+        background: rgba(0, 0, 0, 0.6);
+        border-radius: 20px;
+        padding: 8px 22px;
         display: inline-block;
-        border: 1px solid #f48fb1;
+        margin-bottom: 15px;
+        border: 2px solid #ff007f;
+        box-shadow: 0 0 15px #ff007f;
+    }
+    .queen-pop {
+        font-size: 1.4rem;
+        font-weight: 900;
+        color: #2b0018;
+        background: linear-gradient(45deg, #ffd700, #ff80bf);
+        display: inline-block;
+        padding: 10px 28px;
+        border-radius: 30px;
+        box-shadow: 0 0 25px #ffd700;
+        border: 2px solid #ffffff;
+        margin-bottom: 18px;
+    }
+    .queen-sub {
+        font-size: 1.05rem;
+        font-weight: 900;
+        color: #ffffff;
+        background: rgba(20, 0, 10, 0.8);
+        padding: 8px 20px;
+        border-radius: 20px;
+        display: inline-block;
+        border: 2px solid #ff007f;
+        box-shadow: 0 0 10px #ff007f;
     }
 
-    /* 시간대별(아침/정오/저녁) 보석 카드 */
-    .slot-card {
-        background: linear-gradient(180deg, #ffffff 0%, #ffe6f2 100%);
-        border: 3px solid #ff69b4;
-        border-radius: 28px;
-        padding: 20px 10px;
+    /* 시간대별(아침/정오/저녁) 하이퍼 카드 */
+    .slot-queen-card {
+        background: linear-gradient(180deg, rgba(50, 0, 25, 0.95), rgba(20, 0, 10, 0.95));
+        border: 3px solid #ffd700;
+        border-radius: 30px;
+        padding: 22px 10px;
         text-align: center;
-        box-shadow: 0 8px 20px rgba(255, 20, 147, 0.25), inset 0 0 12px #ffb6c1;
+        box-shadow: 0 0 25px #ff007f, inset 0 0 15px rgba(255, 215, 0, 0.3);
         transition: transform 0.3s ease, box-shadow 0.3s ease;
         position: relative;
         z-index: 2;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
     }
-    .slot-card:hover {
-        transform: translateY(-8px) scale(1.03);
-        box-shadow: 0 12px 30px rgba(255, 20, 147, 0.55), 0 0 20px #fff;
-        border-color: #ff1493;
+    .slot-queen-card:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 0 40px #ffd700, 0 0 70px #ff007f;
+        border-color: #ffffff;
     }
     .slot-title {
-        font-size: 1.2rem;
-        color: #ffffff;
-        background: linear-gradient(90deg, #ff69b4, #ff1493);
-        border-radius: 15px;
-        padding: 4px 10px;
-        margin-bottom: 10px;
-        box-shadow: 0 2px 8px rgba(255, 20, 147, 0.3);
+        font-size: 1.15rem;
+        font-weight: 900;
+        color: #2b0018;
+        background: linear-gradient(90deg, #ffd700, #ff80bf);
+        border-radius: 18px;
+        padding: 6px 12px;
+        margin-bottom: 12px;
+        box-shadow: 0 0 12px #ffd700;
     }
     .slot-temp {
-        font-size: 2.3rem;
-        color: #ff0066;
-        text-shadow: 2px 2px 0px #ffd6e7;
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #ffffff;
+        text-shadow: 0 0 15px #ff007f;
         margin: 5px 0;
     }
     .slot-main {
-        font-size: 1.05rem;
-        color: #880e4f;
-        margin-bottom: 8px;
+        font-size: 1.1rem;
+        font-weight: 900;
+        color: #ffd700;
+        margin-bottom: 10px;
         line-height: 1.4;
     }
     .slot-sub {
-        font-size: 0.8rem;
-        color: #c2185b;
-        background: rgba(255, 255, 255, 0.85);
-        border-radius: 10px;
-        padding: 4px;
-        border: 1px dotted #ff69b4;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #ff80bf;
+        background: rgba(0, 0, 0, 0.5);
+        border-radius: 12px;
+        padding: 6px;
+        border: 1px solid #ff007f;
     }
 
-    /* 탭(Tab) 공주풍 리본 버튼화 */
+    /* 탭(Tab) 럭셔리 골드/핑크 버튼화 */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 12px;
+        gap: 15px;
         justify-content: center;
         position: relative;
         z-index: 2;
     }
     .stTabs [data-baseweb="tab"] {
-        background: linear-gradient(180deg, #fff0f6 0%, #ffcce0 100%);
-        border: 2px solid #ff69b4;
+        background: linear-gradient(180deg, #3a0020, #1a0010);
+        border: 2px solid #ffd700;
         border-radius: 20px;
-        color: #c2185b;
-        font-size: 1.1rem;
-        padding: 10px 22px;
-        box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+        color: #ff80bf;
+        font-size: 1.15rem;
+        font-weight: 900;
+        padding: 12px 25px;
+        box-shadow: 0 0 15px #ff007f;
     }
     .stTabs [aria-selected="true"] {
-        background: linear-gradient(90deg, #ff1493, #ff69b4, #ff1493) !important;
-        color: #ffffff !important;
+        background: linear-gradient(90deg, #ffd700, #ff007f, #ffd700) !important;
+        background-size: 200% auto !important;
+        animation: goldShine 2s linear infinite !important;
+        color: #2b0018 !important;
         border: 3px solid #ffffff !important;
-        box-shadow: 0 0 20px #ff1493 !important;
-        transform: scale(1.05);
+        box-shadow: 0 0 35px #ffd700 !important;
+        transform: scale(1.08);
     }
     </style>
 
-    <!-- 화면을 둥둥 떠다니는 반짝이 보석/하트 파티클 -->
-    <div class="floating-gems">
-        <div class="gem" style="left: 5%; animation-delay: 0s;">💖</div>
-        <div class="gem" style="left: 15%; animation-delay: 2s;">✨</div>
-        <div class="gem" style="left: 28%; animation-delay: 4s;">👑</div>
-        <div class="gem" style="left: 42%; animation-delay: 1s;">💎</div>
-        <div class="gem" style="left: 58%; animation-delay: 3s;">🌸</div>
-        <div class="gem" style="left: 72%; animation-delay: 5s;">🎀</div>
-        <div class="gem" style="left: 85%; animation-delay: 1.5s;">🦄</div>
-        <div class="gem" style="left: 93%; animation-delay: 3.5s;">💫</div>
+    <!-- 화면 전체를 폭포처럼 낙하하는 다이아몬드 & 보석 파티클 -->
+    <div class="raining-gems">
+        <div class="gem-item" style="left: 4%; animation-delay: 0s;">💎</div>
+        <div class="gem-item" style="left: 14%; animation-delay: 1.8s;">👑</div>
+        <div class="gem-item" style="left: 26%; animation-delay: 3.5s;">✨</div>
+        <div class="gem-item" style="left: 38%; animation-delay: 0.8s;">🔥</div>
+        <div class="gem-item" style="left: 52%; animation-delay: 2.5s;">💫</div>
+        <div class="gem-item" style="left: 65%; animation-delay: 4.2s;">💎</div>
+        <div class="gem-item" style="left: 78%; animation-delay: 1.2s;">👑</div>
+        <div class="gem-item" style="left: 90%; animation-delay: 3.0s;">✨</div>
     </div>
 """, unsafe_allow_html=True)
 
@@ -342,54 +362,54 @@ def fetch_weather_data(nx, ny, api_key):
     except Exception as e:
         return None, str(e)
 
-# 6. 초화려 프린세스 날씨 이모지 & 문구 변환
+# 6. 하이퍼 럭셔리 날씨 이모지 & 문구 변환
 def get_sky_info(sky_code, pty_code):
     if pty_code and pty_code != "0":
         pty_map = {
-            "1": ("반짝이는 빗방울 ☔", "☔✨"),
-            "2": ("눈꽃과 빗방울 🌨️", "🌨️💎"),
-            "3": ("하얀 눈꽃송이 ❄️", "❄️👑"),
-            "4": ("깜짝 소나기 🌦️", "🌦️🎀")
+            "1": ("다이아몬드 빗방울 ☔", "☔💎"),
+            "2": ("진주빛 진눈깨비 🌨️", "🌨️👑"),
+            "3": ("황금 눈꽃송이 ❄️", "❄️✨"),
+            "4": ("네온 소나기 🌦️", "🌦️🔥")
         }
         return pty_map.get(pty_code, ("강수 ☔", "☔"))
     
     sky_map = {
-        "1": ("햇살 가득 눈부심 ✨", "☀️👑"),
-        "3": ("솜사탕 구름 조금 ⛅", "⛅🌸"),
-        "4": ("포근한 구름 이불 ☁️", "☁️🎀")
+        "1": ("빛나는 태양광채 ✨", "☀️👑"),
+        "3": ("오로라 구름 조금 ⛅", "⛅💎"),
+        "4": ("로열 벨벳 흐림 ☁️", "☁️✨")
     }
     return sky_map.get(sky_code, ("맑음 ✨", "☀️"))
 
 # 7. 메인 UI 렌더링
 st.markdown("""
-    <div class="princess-header-box">
-        <div style="font-size: 1.5rem;">👑💎✨💖✨💎👑</div>
-        <h1 class="princess-title">로열 프린세스 서울 날씨</h1>
-        <div class="princess-subtitle">🌸 공주님의 외출을 위한 세상에서 제일 눈부신 일기예보 🎀</div>
+    <div class="queen-header-box">
+        <div style="font-size: 1.5rem; margin-bottom: 5px;">👑💎🔥⚡👑⚡🔥💎👑</div>
+        <h1 class="queen-title">ULTRA ROYAL QUEEN WEATHER</h1>
+        <div class="queen-subtitle">⚡ 세상에서 가장 눈부시고 압도적인 하이퍼 럭셔리 날씨 예보 ⚡</div>
     </div>
 """, unsafe_allow_html=True)
 
 if "kma_api" not in st.secrets:
-    st.error("🚨 Streamlit Secrets에 `kma_api` 키가 설정되어 있지 않아요! 설정에서 마법의 키를 넣어주세요 🪄")
+    st.error("🚨 Streamlit Secrets에 `kma_api` 키가 설정되어 있지 않습니다!")
     st.stop()
 
 api_key = st.secrets["kma_api"]
 
 # 지역(구) 선택
-selected_gu = st.selectbox("🏰✨ 공주님이 행차하실 서울의 자치구를 선택해 주세요! ✨🏰", list(SEOUL_DISTRICTS.keys()), index=0)
+selected_gu = st.selectbox("👑✨ 여왕님이 통치하실 서울의 자치구를 선택하세요 ✨👑", list(SEOUL_DISTRICTS.keys()), index=0)
 nx, ny = SEOUL_DISTRICTS[selected_gu]
 
-with st.spinner("🪄 요정들이 핑크빛 마법 거울에서 날씨를 불러오는 중... ✨💖"):
+with st.spinner("⚡ 퀸의 마법 서버에서 초고속으로 날씨 데이터를 강림시키는 중... 💎✨"):
     weather_data, error = fetch_weather_data(nx, ny, api_key)
 
 if error or not weather_data:
-    st.error(f"😢 마법 거울이 잠시 흐려졌어요! 다시 시도해 주세요.\n(오류: {error})")
+    st.error(f"😢 데이터를 불러오지 못했습니다.\n(오류: {error})")
     st.stop()
 
 _, _, now_kst = get_base_datetime()
 today_str = now_kst.strftime("%Y%m%d")
 
-# --- [섹션 1] 오늘 날씨 초대형 카드 ---
+# --- [섹션 1] 오늘 날씨 메인 하이퍼 카드 ---
 if today_str in weather_data:
     available_times = sorted(weather_data[today_str].keys())
     current_hhmm = now_kst.strftime("%H00")
@@ -403,33 +423,33 @@ if today_str in weather_data:
     sky_text, sky_emoji = get_sky_info(today_info.get("SKY"), today_info.get("PTY"))
 
     st.markdown(f"""
-        <div class="today-card">
-            <div style="font-size: 1.3rem; margin-bottom: 5px;">✨👑🌸💎🎀💎🌸👑✨</div>
-            <div class="ribbon-badge">💖 오늘의 {selected_gu} 실시간 왕실 예보 ({closest_time[:2]}시) 💖</div>
-            <div class="today-temp">{sky_emoji} {tmp}°C</div>
-            <div><span class="today-sky">{sky_text}</span></div>
-            <div><span class="today-pop">💧 강수확률 {pop}% ✨</span></div>
-            <div style="margin-top: 8px;">
-                <span class="today-sub">💦 습도 {reh}% &nbsp;🌸&nbsp; 🍃 산들바람 {wsd}m/s</span>
+        <div class="queen-main-card">
+            <div style="font-size: 1.4rem; margin-bottom: 10px;">👑💎🔥⚡💎👑💎⚡🔥💎👑</div>
+            <div class="queen-badge">⚡ {selected_gu} 실시간 왕실 퀸 예보 ({closest_time[:2]}시) ⚡</div>
+            <div class="queen-temp">{sky_emoji} {tmp}°C</div>
+            <div><span class="queen-sky">{sky_text}</span></div>
+            <div><span class="queen-pop">💧 강수확률 {pop}% ⚡</span></div>
+            <div style="margin-top: 15px;">
+                <span class="queen-sub">💦 습도 {reh}% &nbsp;🔥&nbsp; 🍃 바람 {wsd}m/s</span>
             </div>
-            <div style="font-size: 1.2rem; margin-top: 12px;">🎀💖✨🦄✨💖🎀</div>
+            <div style="font-size: 1.3rem; margin-top: 15px;">👑💎🔥⚡👑⚡🔥💎👑</div>
         </div>
     """, unsafe_allow_html=True)
 
-# --- [섹션 2] 오늘부터 3일간 아침, 정오, 저녁 예보 (탭) ---
+# --- [섹션 2] 오늘부터 3일간 시간대별 예보 (탭) ---
 st.markdown("""
-    <div style="text-align: center; margin: 15px 0;">
-        <span style="background: rgba(255,255,255,0.9); border: 2px solid #ff1493; color: #ff0066; padding: 8px 25px; border-radius: 25px; font-size: 1.3rem; box-shadow: 0 0 15px #ff69b4;">
-            👑 3일간 시간대별 반짝이 예보 👑
+    <div style="text-align: center; margin: 20px 0;">
+        <span style="background: linear-gradient(90deg, #3a0020, #1a0010); border: 3px solid #ffd700; color: #ffd700; padding: 10px 30px; border-radius: 30px; font-size: 1.35rem; font-weight: 900; box-shadow: 0 0 25px #ff007f;">
+            👑 3일간 하이퍼 럭셔리 타임라인 👑
         </span>
     </div>
 """, unsafe_allow_html=True)
 
 target_dates = [now_kst + timedelta(days=i) for i in range(3)]
 tab_labels = [
-    f"🌷 오늘 ({target_dates[0].strftime('%m/%d')})",
-    f"🌸 내일 ({target_dates[1].strftime('%m/%d')})",
-    f"🌺 모레 ({target_dates[2].strftime('%m/%d')})"
+    f"🔥 오늘 ({target_dates[0].strftime('%m/%d')})",
+    f"⚡ 내일 ({target_dates[1].strftime('%m/%d')})",
+    f"👑 모레 ({target_dates[2].strftime('%m/%d')})"
 ]
 
 tabs = st.tabs(tab_labels)
@@ -456,20 +476,20 @@ for idx, tab in enumerate(tabs):
                     s_sky, s_emoji = get_sky_info(info.get("SKY"), info.get("PTY"))
                     
                     st.markdown(f"""
-                        <div class="slot-card">
+                        <div class="slot-queen-card">
                             <div class="slot-title">{slot_name}</div>
-                            <div style="font-size: 2.3rem; margin: 5px 0; filter: drop-shadow(0 0 6px #ff69b4);">{s_emoji}</div>
+                            <div style="font-size: 2.5rem; margin: 8px 0; filter: drop-shadow(0 0 10px #ffd700);">{s_emoji}</div>
                             <div class="slot-temp">{s_tmp}°C</div>
-                            <div class="slot-main">✨ {s_sky}<br>💧 <b>{s_pop}%</b></div>
-                            <div class="slot-sub">💦 습도 {s_reh}% · 🍃 {s_wsd}m/s</div>
+                            <div class="slot-main">✨ {s_sky}<br>💧 <b>{pop}%</b></div>
+                            <div class="slot-sub">💦 습도 {reh}% · 🍃 {s_wsd}m/s</div>
                         </div>
                     """, unsafe_allow_html=True)
                 else:
                     st.markdown(f"""
-                        <div class="slot-card" style="opacity: 0.75;">
+                        <div class="slot-queen-card" style="opacity: 0.7;">
                             <div class="slot-title">{slot_name}</div>
-                            <div style="font-size: 2.2rem; margin: 18px 0;">🕰️✨</div>
-                            <div class="slot-main">이미 지나간<br>반짝이는 시간이에요 💖</div>
+                            <div style="font-size: 2.2rem; margin: 20px 0;">⏳</div>
+                            <div class="slot-main">지나간 시간대<br>⚡</div>
                             <div class="slot-sub">-</div>
                         </div>
                     """, unsafe_allow_html=True)
