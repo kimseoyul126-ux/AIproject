@@ -1,5 +1,5 @@
 
-streamlit
+
 folium
 streamlit-folium
 
@@ -13,4 +13,5 @@ scikit-learn
 requests
 pytz
 
-google-generativeai>=0.8.0
+streamlit>=1.32.0
+google-genai>=1.0.0
