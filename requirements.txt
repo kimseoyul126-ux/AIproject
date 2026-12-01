@@ -12,3 +12,5 @@ scikit-learn
 
 requests
 pytz
+
+google-generativeai>=0.8.0
