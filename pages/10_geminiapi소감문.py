@@ -17,7 +17,7 @@ try:
     API_KEY = st.secrets["gemini_api"]
     genai.configure(api_key=API_KEY)
 except KeyError:
-    st.error("Streamlit Secrets에 'gemini_api' 키가 설정되지 않았습니다.")
+    st.error("Streamlit Secrets에 'gemini_api' 키가 설정되지 않았습니다. 설정(Secrets)을 확인해 주세요.")
     st.stop()
 
 # 단어 데이터 정의
@@ -76,9 +76,9 @@ with left_col:
     
     col_info1, col_info2, col_info3 = st.columns([2, 1, 1.3])
     with col_info1:
-        edu_name = st.text_input("어떤 교육인가요?", placeholder="예: 신입사원 역량 강화 워크숍, AI 활용 직무 교육")
+        edu_name = st.text_input("어떤 교육인가요?", placeholder="예: 신입사원 역량 강화 워크숍")
     with col_info2:
-        target_length = st.number_input("목표 글자 수 (공백 포함)", min_value=100, max_value=3000, value=500, step=50)
+        target_length = st.number_input("목표 글자 수", min_value=100, max_value=3000, value=500, step=50)
     with col_info3:
         tone = st.selectbox(
             "문체(어조) 선택",
@@ -91,17 +91,14 @@ with left_col:
     
     selected_words = []
     
-    # 카테고리별 단어 체크박스 생성
     for category, words_dict in WORDS_DATA.items():
         with st.expander(category, expanded=True):
             cols = st.columns(2)
             for idx, (word, desc) in enumerate(words_dict.items()):
                 with cols[idx % 2]:
-                    # 체크박스에 단어와 짧은 뜻 함께 표시
                     if st.checkbox(f"**{word}** : {desc}", key=f"chk_{word}"):
                         selected_words.append(word)
 
-    # 선택된 단어 개수 실시간 피드백
     count = len(selected_words)
     if count < 5:
         st.warning(f"현재 **{count}개** 선택됨 (최소 **5개** 이상 선택해 주세요.)")
@@ -116,10 +113,9 @@ with right_col:
     user_draft = st.text_area(
         "교육을 들으며 느낀 점, 기억에 남는 내용 등을 자유롭게 적어주세요.",
         height=180,
-        placeholder="예: 팀원들과 협업하는 실습이 가장 기억에 남는다. 처음엔 막막했지만 소통하면서 문제를 해결했고, 앞으로 현업에서도 배운 툴을 적극 활용해 보고 싶다."
+        placeholder="예: 팀원들과 협업하는 실습이 가장 기억에 남는다..."
     )
 
-    # 생성 버튼 활성화 조건 검증
     is_valid = (5 <= count <= 20) and bool(edu_name.strip()) and bool(user_draft.strip())
     
     generate_btn = st.button("✨ 소감문 생성하기", type="primary", use_container_width=True, disabled=not is_valid)
@@ -130,13 +126,13 @@ with right_col:
     st.markdown("---")
     st.subheader("4️⃣ 완성된 소감문")
 
-    # 세션 상태를 이용해 결과 유지
     if "generated_essay" not in st.session_state:
         st.session_state.generated_essay = ""
 
     if generate_btn:
         with st.spinner("선택하신 단어를 녹여내어 소감문을 작성하고 있습니다..."):
             try:
+                # 안정적인 gemini-1.5-flash 모델 사용
                 model = genai.GenerativeModel('gemini-1.5-flash')
                 
                 prompt = f"""
@@ -147,29 +143,26 @@ with right_col:
                 2. 목표 글자 수: 공백 포함 약 {target_length}자 내외 (목표 글자 수에 최대한 가깝게 분량을 조절할 것)
                 3. 문체(어조): 반드시 '{tone}'로 일관되게 작성할 것.
                 4. 필수 포함 단어 ({len(selected_words)}개): {', '.join(selected_words)}
-                   - 위 단어들을 문맥에 맞게 자연스럽게 모두 포함하여 작성하세요. (단어의 기본형이나 자연스러운 활용형 모두 허용)
+                   - 위 단어들을 문맥에 맞게 자연스럽게 모두 포함하여 작성하세요.
                 5. 사용자 핵심 메모: {user_draft}
 
                 [구성 가이드]
-                - 서론(교육 참여 계기 및 전반적 인상), 본론(배움과 깨달음, 느낀 점), 결론(향후 다짐 및 적용 계획)의 흐름이 자연스럽게 이어지도록 문단을 나누어 작성하세요.
-                - 불필요한 제목이나 인사말("네, 작성해 드리겠습니다" 등) 없이 오직 소감문 본문만 출력하세요.
+                - 서론, 본론, 결론의 흐름이 자연스럽게 이어지도록 문단을 나누어 작성하세요.
+                - 불필요한 인사말 없이 오직 소감문 본문만 출력하세요.
                 """
                 
                 response = model.generate_content(prompt)
                 st.session_state.generated_essay = response.text.strip()
                 
             except Exception as e:
-                st.error(f"소감문 생성 중 오류가 발생했습니다: {e}")
+                st.error(f"오류가 발생했습니다. 상세 내용: {e}")
 
-    # 결과 출력 및 복사 기능 영역
     if st.session_state.generated_essay:
         essay_text = st.session_state.generated_essay
         
-        # st.code를 활용하면 우측 상단에 원클릭 복사 버튼이 자동 생성됨
         st.info("💡 아래 박스 우측 상단의 **복사 아이콘(📋)**을 누르면 텍스트가 복사됩니다.")
         st.code(essay_text, language=None)
         
-        # 글자 수 계산 (공백 포함 / 공백 제외)
         len_with_space = len(essay_text)
         len_without_space = len(essay_text.replace(" ", "").replace("\n", ""))
         
