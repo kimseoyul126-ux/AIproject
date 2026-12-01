@@ -137,7 +137,7 @@ with right_col:
     if generate_btn:
         with st.spinner("선택하신 단어를 녹여내어 소감문을 작성하고 있습니다..."):
             try:
-                model = genai.GenerativeModel('gemini-2.5-flash')
+                model = genai.GenerativeModel('gemini-1.5-flash')
                 
                 prompt = f"""
                 당신은 뛰어난 글쓰기 능력을 갖춘 전문 에디터입니다. 아래 조건에 맞춰 교육 소감문을 작성해 주세요.
